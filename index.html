@@ -9,41 +9,41 @@
 :root{--night:#171238;--glass:rgba(38,30,82,.88);--text:#efecff;--soft:#bdb6e8;--red:#ff5d73;--gold:#ffc94d;--mint:#46e0b0;--blue:#55b8ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Nunito,system-ui,sans-serif;line-height:1.7;color:var(--text);background:radial-gradient(circle at 50% 0,#3b2a7a,var(--night) 60%) fixed;background-color:var(--night);
-}
+body{font-family:Nunito,system-ui,sans-serif;line-height:1.7;color:var(--text);background:radial-gradient(circle at 50% 0,#3b2a7a,var(--night) 60%) fixed;background-color:var(--night)}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .wrap{max-width:760px;margin:auto;padding:32px 16px}
 header{text-align:center;padding:24px 0}
 h1,h2{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.2}
 h1{font-size:clamp(2.2rem,9vw,3.6rem)}
-.tubes{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
-.tube{width:36px;height:100px;border:3px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 20px 20px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:2px}
-.tube i{width:28px;height:28px;margin-top:2px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--c) 30%,var(--c) 70%,#0006)}
-.tube i:last-child{animation:hop 2.4s ease-in-out infinite}
-.tube:nth-child(2) i:last-child{animation-delay:.3s}
-.tube:nth-child(3) i:last-child{animation-delay:.6s}
-@keyframes hop{50%{transform:translateY(-12px)}}
+.tubes{display:flex;justify-content:center;gap:18px;margin-bottom:12px;height:125px;align-items:flex-end}
+.tube{width:40px;height:110px;border:3px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 22px 22px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:4px;cursor:pointer;transition:transform .2s,border-color .2s;position:relative}
+.tube:hover{border-color:#fff;transform:translateY(-3px)}
+.tube.selected{border-color:var(--gold);box-shadow:0 0 15px rgba(255,201,77,.4)}
+.tube i{width:30px;height:30px;margin-top:3px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--bc) 30%,var(--bc) 70%,#0006);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.tube.selected i:last-child{transform:translateY(-22px) scale(1.08)}
+.hint{font-size:.82rem;color:var(--gold);margin-bottom:14px;opacity:.85}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
 a{color:var(--blue);overflow-wrap:anywhere}
-nav a{color:var(--text);text-decoration:none;border:1px solid #ffffff40;background:var(--glass);border-radius:99px;padding:6px 14px}
+nav a{color:var(--text);text-decoration:none;border:1px solid #ffffff40;background:var(--glass);border-radius:99px;padding:6px 14px;transition:background .2s}
 a:focus-visible,a:hover{outline:2px solid var(--gold);outline-offset:2px}
 section{background:var(--glass);border:1px solid #ffffff26;border-left:6px solid var(--c,var(--blue));border-radius:18px;padding:20px;margin-bottom:18px;scroll-margin-top:16px}
 h2{color:var(--c,var(--blue));font-size:1.4rem;margin-bottom:8px}
 p+p,ul{margin-top:10px}
 ul{padding-left:20px}
 footer{text-align:center;color:var(--soft);padding:16px}
-@media (prefers-reduced-motion:reduce){.tube i{animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.tube i,.tube{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
 <header>
-  <div class="tubes" aria-hidden="true">
-    <div class="tube" style="--c:#ff5d73"><i></i><i></i><i></i></div>
-    <div class="tube" style="--c:#ffc94d"><i></i><i></i></div>
-    <div class="tube" style="--c:#46e0b0"><i></i><i></i><i></i></div>
+  <div class="tubes" id="miniGame" title="Tap tubes to sort the balls!">
+    <div class="tube" data-id="0"></div>
+    <div class="tube" data-id="1"></div>
+    <div class="tube" data-id="2"></div>
   </div>
+  <div class="hint" id="gameHint">Tap a tube to play mini-sort!</div>
   <h1>Ball Magic Sort</h1>
   <p>Privacy Policy. Effective December 31, 2026.</p>
 </header>
@@ -136,6 +136,40 @@ footer{text-align:center;color:var(--soft);padding:16px}
 </div>
 
 <script>
+// Mini Interactive Ball Sort Game in Header
+const tubeEls = document.querySelectorAll('.tube');
+const hintEl = document.getElementById('gameHint');
+let state = [['#ff5d73', '#46e0b0', '#ff5d73'], ['#46e0b0', '#ff5d73', '#46e0b0'], []];
+let selected = null;
+
+function renderTubes() {
+  tubeEls.forEach((el, idx) => {
+    el.innerHTML = state[idx].map(color => `<i style="--bc:${color}"></i>`).join('');
+    el.classList.toggle('selected', selected === idx);
+  });
+  const won = state.every(t => t.length === 0 || (t.length === 3 && t.every(c => c === t[0])));
+  if (won) hintEl.textContent = "✨ Sorted! Magic! ✨";
+}
+
+tubeEls.forEach((el, idx) => {
+  el.addEventListener('click', () => {
+    if (selected === null) {
+      if (state[idx].length > 0) selected = idx;
+    } else if (selected === idx) {
+      selected = null;
+    } else {
+      if (state[idx].length < 3) {
+        state[idx].push(state[selected].pop());
+        hintEl.textContent = "Keep sorting!";
+      }
+      selected = null;
+    }
+    renderTubes();
+  });
+});
+renderTubes();
+
+// Floating Background Balls
 const c=document.getElementById('bg'),x=c.getContext('2d'),colors=['#ff5d73','#ffc94d','#46e0b0','#55b8ff','#b98cff'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w,h,balls;
