@@ -1,77 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Ball Magic Sort</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        h1, h2 {
-            color: #111;
-        }
-        h1 {
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Ball Magic Sort</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#171238;--glass:rgba(38,30,82,.88);--text:#efecff;--soft:#bdb6e8;--red:#ff5d73;--gold:#ffc94d;--mint:#46e0b0;--blue:#55b8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;line-height:1.7;color:var(--text);background:radial-gradient(circle at 50% 0,#3b2a7a,var(--night) 60%) fixed;background-color:var(--night);
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.wrap{max-width:760px;margin:auto;padding:32px 16px}
+header{text-align:center;padding:24px 0}
+h1,h2{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.2rem,9vw,3.6rem)}
+.tubes{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+.tube{width:36px;height:100px;border:3px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 20px 20px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:2px}
+.tube i{width:28px;height:28px;margin-top:2px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--c) 30%,var(--c) 70%,#0006)}
+.tube i:last-child{animation:hop 2.4s ease-in-out infinite}
+.tube:nth-child(2) i:last-child{animation-delay:.3s}
+.tube:nth-child(3) i:last-child{animation-delay:.6s}
+@keyframes hop{50%{transform:translateY(-12px)}}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+a{color:var(--blue);overflow-wrap:anywhere}
+nav a{color:var(--text);text-decoration:none;border:1px solid #ffffff40;background:var(--glass);border-radius:99px;padding:6px 14px}
+a:focus-visible,a:hover{outline:2px solid var(--gold);outline-offset:2px}
+section{background:var(--glass);border:1px solid #ffffff26;border-left:6px solid var(--c,var(--blue));border-radius:18px;padding:20px;margin-bottom:18px;scroll-margin-top:16px}
+h2{color:var(--c,var(--blue));font-size:1.4rem;margin-bottom:8px}
+p+p,ul{margin-top:10px}
+ul{padding-left:20px}
+footer{text-align:center;color:var(--soft);padding:16px}
+@media (prefers-reduced-motion:reduce){.tube i{animation:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+  <div class="tubes" aria-hidden="true">
+    <div class="tube" style="--c:#ff5d73"><i></i><i></i><i></i></div>
+    <div class="tube" style="--c:#ffc94d"><i></i><i></i></div>
+    <div class="tube" style="--c:#46e0b0"><i></i><i></i><i></i></div>
+  </div>
+  <h1>Ball Magic Sort</h1>
+  <p>Privacy Policy. Effective December 31, 2026.</p>
+</header>
 
-    <h1>Privacy Policy</h1>
-    <p><strong>Effective Date:</strong> December 31, 2026</p>
+<nav aria-label="Sections">
+  <a href="#collect">Data</a><a href="#third">Third parties</a><a href="#choices">Your choices</a><a href="#children">Children</a><a href="#contact">Contact</a>
+</nav>
 
-    <p>Kush Dhameliya built the <strong>Ball Magic Sort</strong> game as a Free / Ad-Supported app. This SERVICE is provided by Kush Dhameliya at no cost and is intended for use as is.</p>
+<main>
+<section style="--c:var(--mint)">
+  <h2>The short version</h2>
+  <ul>
+    <li>We do not ask you to create an account.</li>
+    <li>We only receive personal details that you choose to send us, for example in a support email.</li>
+    <li>The game is free and supported by ads. Third-party services used for ads and analytics may collect device data.</li>
+  </ul>
+</section>
 
-    <p>This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.</p>
+<section>
+  <h2>About this policy</h2>
+  <p>Ball Magic Sort is a free, ad-supported game built by Kush Dhameliya and provided as is. This policy explains how information is collected, used and disclosed. By using the game, you agree to this policy.</p>
+</section>
 
-    <p>If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. We do not collect any personally identifiable information directly unless explicitly provided by you for support purposes.</p>
+<section id="collect" style="--c:var(--gold)">
+  <h2>Information collection and use</h2>
+  <p>We do not directly collect personally identifiable information unless you provide it for support. Third-party services in the app may collect:</p>
+  <ul>
+    <li>Device identifiers, such as the Android advertising ID</li>
+    <li>IP address, which can indicate your approximate location</li>
+    <li>Device name, operating system version and app configuration</li>
+    <li>Crash logs, time and date of use, gameplay and ad interaction statistics</li>
+  </ul>
+  <p>This information is used to run the game, show ads, fix errors and understand how the game is used. Support emails are used only to respond to you.</p>
+</section>
 
-    <h2>1. Information Collection and Use</h2>
-    <p>For a better experience while using our Service, the app may use third-party services (such as Google Play Services, AdMob, or Unity Analytics) that may collect information used to identify your device, crash logs, and basic gameplay analytics.</p>
-    <p>Links to the privacy policies of third-party service providers potentially used by the app:</p>
-    <ul>
-        <li><a href="https://www.google.com/policies/privacy/" target="_blank">Google Play Services</a></li>
-        <li><a href="https://support.google.com/admob/answer/6128543?hl=en-IN" target="_blank">AdMob</a></li>
-        <li><a href="https://unity.com/legal/privacy-policy" target="_blank">Unity</a></li>
-    </ul>
+<section style="--c:var(--blue)">
+  <h2>App permissions</h2>
+  <ul>
+    <li>Internet and network state: to connect online and load ads.</li>
+    <li>Advertising ID and Android ad services (ad ID, topics, attribution): to show and measure ads.</li>
+    <li>Wake lock and foreground service: used by bundled libraries for background tasks.</li>
+  </ul>
+</section>
 
-    <h2>2. Log Data</h2>
-    <p>We want to inform you that whenever you use our Service, in a case of an error or crash in the game, data and information (through third-party products) may be collected on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.</p>
+<section id="third" style="--c:var(--red)">
+  <h2>Third-party service providers</h2>
+  <p>We may use other companies to facilitate or provide the game, display ads, report crashes and analyze usage. They handle data under their own policies:</p>
+  <ul>
+    <li><a href="https://policies.google.com/privacy">Google Play Services</a></li>
+    <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li>
+    <li><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity (game engine)</a></li>
+  </ul>
+</section>
 
-    <h2>3. Cookies</h2>
-    <p>Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. This Service does not use these "cookies" explicitly. However, the app may use third-party code and libraries that use "cookies" to collect information and improve their services.</p>
+<section>
+  <h2>Cookies and similar technologies</h2>
+  <p>The game does not explicitly use cookies. Third-party code and libraries may use cookies or similar identifiers to collect information and improve their services.</p>
+</section>
 
-    <h2>4. Service Providers</h2>
-    <p>We may employ third-party companies and individuals due to the following reasons:</p>
-    <ul>
-        <li>To facilitate our Service;</li>
-        <li>To provide the Service on our behalf;</li>
-        <li>To perform Service-related services (such as displaying advertisements or crash reporting); or</li>
-        <li>To assist us in analyzing how our Service is used.</li>
-    </ul>
+<section id="choices" style="--c:var(--mint)">
+  <h2>Your choices and data deletion</h2>
+  <ul>
+    <li>You can reset or delete your advertising ID, or limit personalized ads, in your Android settings.</li>
+    <li>Uninstalling the game stops further collection by the app.</li>
+    <li>You can email us to ask for deletion of information you sent us. For data held by third parties, use the options in their policies.</li>
+  </ul>
+</section>
 
-    <h2>5. Security</h2>
-    <p>We value your trust in providing us your information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p>
+<section style="--c:var(--gold)">
+  <h2>Security</h2>
+  <p>We strive to use commercially acceptable means to protect your information. No method of internet transmission or electronic storage is 100% secure, so we cannot guarantee absolute security.</p>
+</section>
 
-    <h2>6. Children’s Privacy</h2>
-    <p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do necessary actions.</p>
+<section id="children" style="--c:var(--red)">
+  <h2>Children’s privacy</h2>
+  <p>This service is not directed to children under 13, and we do not knowingly collect personally identifiable information from them. If you are a parent or guardian and believe your child has given us personal information, contact us so we can take the necessary action.</p>
+</section>
 
-    <h2>7. Changes to This Privacy Policy</h2>
-    <p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+<section>
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy from time to time. Changes will be posted on this page with a new effective date, so please review it periodically.</p>
+</section>
 
-    <h2>8. Contact Us</h2>
-    <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at:</p>
-    <p><strong>Email:</strong> [vyrkon.studios@gmail.com]</p>
+<section id="contact" style="--c:var(--mint)">
+  <h2>Contact us</h2>
+  <p>Questions or suggestions? Email Kush Dhameliya at <a href="mailto:vyrkon.studios@gmail.com">vyrkon.studios@gmail.com</a>.</p>
+</section>
+</main>
+<footer>© 2026 Kush Dhameliya</footer>
+</div>
 
+<script>
+const c=document.getElementById('bg'),x=c.getContext('2d'),colors=['#ff5d73','#ffc94d','#46e0b0','#55b8ff','#b98cff'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,balls;
+function setup(){
+  w=c.width=innerWidth;h=c.height=innerHeight;
+  balls=Array.from({length:Math.min(28,w/30+8|0)},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:8+Math.random()*22,s:.2+Math.random()*.6,p:Math.random()*6,c:colors[i%5]}));
+}
+function draw(){
+  x.clearRect(0,0,w,h);
+  for(const b of balls){
+    if(!still){b.y-=b.s;b.p+=.01;if(b.y<-b.r){b.y=h+b.r;b.x=Math.random()*w}}
+    const px=b.x+Math.sin(b.p)*20;
+    const g=x.createRadialGradient(px-b.r/3,b.y-b.r/3,1,px,b.y,b.r);
+    g.addColorStop(0,'#fff');g.addColorStop(.3,b.c);g.addColorStop(1,b.c+'55');
+    x.globalAlpha=.55;x.fillStyle=g;x.beginPath();x.arc(px,b.y,b.r,0,7);x.fill();
+  }
+  if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{if(innerWidth!==w){setup();if(still)draw()}});
+setup();draw();
+</script>
 </body>
 </html>
